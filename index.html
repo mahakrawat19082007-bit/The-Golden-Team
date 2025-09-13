@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Health Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- This is the main container for the app -->
+    <div class="container">
+
+        <!-- LOGIN PAGE HTML -->
+        <div id="login-page" class="page active">
+            <div class="icon">
+            <img src="Screenshot 2025-09-13 095533.png" alt="">
+            <h1>Health Guardian</h1>
+            </div>
+
+            <p>Your personal wellness companion.</p>
+            <form id="login-form">
+                <label for="name">Full Name</label>                                    
+                <input type="text" id="name" required>
+                <label for="age">Age</label>
+                <input type="number" id="age" required>
+                
+                <label for="gender">Gender</label>
+                <select id="gender" required>
+                    <option value="">Select....</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                
+                <button type="submit">Start Tracking</button>
+            </form>
+        </div>
+
+        <!-- HOME PAGE HTML -->
+        <div id="home-page" class="page">
+            <header>
+                <img src="Screenshot 2025-09-13 095533.png" alt="">
+                <h2>Health Guardian</h2>
+                
+                <div>
+                    <button id="edit-profile-btn">Edit Profile</button>
+                    <button id="logout-btn">Log Out</button>
+                </div>
+                
+            </header>
+            
+            <main>
+                <div class="header">
+                <h1 id="welcome-message">Hello, Anshu Priya!!!</h1>
+                <p>How are you feeling today??</p>
+                </div>
+                
+                <section class="records-section">
+                    <p>Records and Appointments</p>
+                        <button id="add-record-btn">Records</button>
+                        <button id="add-appointment-btn">Appointments</button>
+                        <p>No records or appointments yet. Add one to get started!</p>
+                </section>
+                
+                <section class="journal-section">
+                    <h2>My Wellness Journal</h2>
+                    <form id="journal-form">
+                        <label>How are you feeling?</label>
+                        <div class="mood-selector">
+                            <div><input type="radio" name="mood" value="Happy" id="mood-happy"><label for="mood-happy">😊 Happy</label></div>
+                            <div><input type="radio" name="mood" value="Neutral" id="mood-neutral"><label for="mood-neutral">😐 Neutral</label></div>
+                            <div><input type="radio" name="mood" value="Sad" id="mood-sad"><label for="mood-sad">😔 Sad</label></div>
+                             <div><input type="radio" name="mood" value="Anxious" id="mood-anxious"><label for="mood-anxious">😟 Anxious</label></div>
+                        </div>
+                        
+                        <div class="stress-section">
+                            <div><label for="stress-level">Stress Level: <span id="stress-value">5</span>/10</label></div>
+                            <div><input type="range" id="stress-level" min="1" max="10" value="5"></div>
+                            <div><label for="sleep-hours">Hours Of Sleep</label></div>
+                            <div><input type="number" id="sleep-hours" step="0.5" required></div>
+                        </div>
+                       
+                        
+                        <button type="submit">Save Entry</button>
+                    </form>                                                              
+                </section>
+
+                <section class="averages-section">
+                    <h2>Your Average</h2>
+                    <p><strong>Avg. Mood:</strong> <span id="avg-mood">--</span></p>
+                    <p><strong>Avg. Sleep:</strong> <span id="avg-sleep">--</span> hours</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="record-modal" class="modal">
+      <div class="modal-content">
+        <h2>Add Health Record</h2>
+        <form id="record-form">
+          <input type="text" id="record-title" placeholder="e.g., Blood Test Results" required>
+         <div><input type="radio" name="symptoms" value="Nausea" id="symptoms-Nausea"><label for="symptoms-Nausea">Nausea</label></div>
+         <div><input type="radio" name="symptoms" value="cramps" id="symptoms-cramps"><label for="symptoms-cramps">Cramps</label></div>
+         <div><input type="radio" name="symptoms" value="headache" id="symptoms-Headache"><label for="symptoms-Headache">Headache</label></div>
+         <div><input type="radio" name="symptoms" value="fatigue" id="symptoms-fatigue"><label for="symptoms-fatigue">fatigue</label></div>
+         <div><input type="radio" name="symptoms" value="sore throat" id="symptoms-sore-throat"><label for="">sore throat</label></div>
+         <div><input type="radio" name="symptoms" value="Bodyache" id="symptoms-bodyache"><label for="symptoms-bodyache">bodyache</label></div>
+         <div><input type="radio" name="symptoms" value="Running nose" id="symptoms-Running-nose"><label for="symptoms-Running-nose">Running Nose</label></div>
+         <div><input type="radio" name="symptoms" value="Fever" id="symptoms-Fever"><label for="symptoms-Fever"></label>Fever</div>
+         <textarea name="other symptoms" rows="4"> Other Symptoms </textarea>
+>
+
+          <button type="submit">Save Record</button>
+          <button type="button" class="cancel-btn">Cancel</button>
+        </form>
+      </div>
+    </div>
+    
+    <div id="appointment-modal" class="modal">
+      <div class="modal-content">
+        <h2>Add Appointment</h2>
+        <form id="appointment-form">
+          <input type="datetime-local" id="appointment-date" required>
+           <input type="text" id="appointment-title" placeholder="e.g., Dentist Check-up" required>
+          <input type="text" id="appointment-date" placeholder="Doctor or Clinic Name" required>
+          <button type="submit">Save Appointment</button>
+          <button type="button" class="cancel-btn">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

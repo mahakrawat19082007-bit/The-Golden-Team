@@ -1,0 +1,195 @@
+/* Login-Page */
+.login-page{
+    width: 1vw;
+    height: 1vh;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3); /* Offset-X, Offset-Y, Blur, Color */
+}
+
+/* Header */
+.login-page,h1{
+    font-family: inter;
+    text-align:center;
+    font-size: 40px;
+    margin:0px;
+    padding:0px;
+}
+
+.login-page,p{
+    text-align: center;
+}
+
+/* Basic styles for the entire page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* A container to center the content */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Styles for different sections */
+.page {
+    display: none; /* Hide all pages by default */
+}
+.page.active {
+    display: block; /* Show the active page */
+}
+
+/* Basic styling for form inputs and buttons */
+input[type="text"], input[type="number"], input[type="datetime-local"], select, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    box-sizing: border-box; /* Important for consistent sizing */
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Header styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#logout-btn {
+    background-color: red;
+    width: auto;
+    padding: 8px 12px;
+}
+
+#edit-profile-btn{
+    background-color: black;
+    width: auto;
+    padding: 8px 12px;
+
+}
+
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+main,h1{
+    text-align: left;
+    font-size: 36px;
+
+}
+
+main,p{
+    text-align: Left;
+    font-size: 24px;
+    color: rgb(180, 176, 176);
+
+}
+
+.records-section {
+    grid-column: 1 / 2;
+}
+.journal-section, .averages-section {
+    grid-column: 2 / 3;
+}
+
+/* Records and Appointments */ 
+.records-section,p{
+    font-size: 24px;
+    color: black;
+}
+
+.record-section{
+    border: 2px solid rgb(200, 200, 200);
+    border-radius: 5px;
+}
+
+
+.records-list{
+    font-size: 18px;
+    color: rgb(185, 185, 185);    
+}
+/* Styling for the list of records */
+.record-item {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border-left: 4px solid #007bff;
+}
+.record-item.appointment {
+     border-left: 4px solid #28a745; /* Green for appointments */
+}
+
+h1, h2 {
+    color: #444;
+}
+
+/* My wellness journal */
+.journal-section,h2{
+    font-size: 24px;
+    color: black;
+}
+
+/* Mood selector */
+.mood-selector {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+.mood-selector div {
+    text-align: center;
+    font-size: 16px;
+    color: rgb(169, 169, 169);
+}
+.mood-selector input[type="radio"] {
+    margin-bottom: 5px;
+}
+
+/* stress Selection */
+.stress-selection{
+    font-size: 16px;
+
+}
+
+/* Simple modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+}
